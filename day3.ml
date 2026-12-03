@@ -1,11 +1,4 @@
-let read_lines file =
-  let ic = open_in file in
-  let rec loop acc =
-    match input_line ic with
-    | l -> loop (l :: acc)
-    | exception End_of_file -> close_in ic; List.rev acc
-  in
-  loop []
+let read_lines file = In_channel.with_open_text file In_channel.input_lines
 
 let parse lines =
   let hs = Hashtbl.create 4096 in
