@@ -4,11 +4,13 @@ let oct n =
   n |> Printf.sprintf "%o" |> int_of_string 
 
 let replace n a b =
-  n |> string_of_int |> String.replace_all ~sub:(string_of_int a) ~by:(string_of_int b) ~start:0 |> int_of_string
+  n |> string_of_int 
+    |> String.replace_all ~sub:(string_of_int a) ~by:(string_of_int b) ~start:0 
+    |> int_of_string
 
 let voisins n = 
-  let pot = [ 9*n; replace n 0 5; replace n 1 9; 6*n; 10*n+9; n / 2; 10*n + 6; oct n;  n / 10 ] in  
-  List.map (seuil n) pot
+  [9*n; replace n 0 5; replace n 1 9; 6*n; 10*n+9; n/2; 10*n+6; oct n; n/10] 
+  |> List.map (seuil n) 
 
 let bfs n0 dmax =
   let file = Queue.create() in
