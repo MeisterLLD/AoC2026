@@ -1,5 +1,3 @@
-let seuil n x = if x <= 9999 then x else n
-
 let oct n = 
   n |> Printf.sprintf "%o" |> int_of_string 
 
@@ -10,7 +8,7 @@ let replace n a b =
 
 let voisins n = 
   [9*n; replace n 0 5; replace n 1 9; 6*n; 10*n+9; n/2; 10*n+6; oct n; n/10] 
-  |> List.map (seuil n) 
+  |> List.filter (fun x -> x <= 9999)
 
 let bfs n0 dmax =
   let file = Queue.create() in
@@ -20,14 +18,13 @@ let bfs n0 dmax =
   while not (Queue.is_empty file) do
     let x = Queue.pop file in 
     let d = Hashtbl.find dist x in
-    let vois = voisins x in  
     if d < dmax then 
       List.iter (fun v -> 
         if not (Hashtbl.mem dist v) then begin 
           Queue.add v file; 
           Hashtbl.replace dist v (d+1)
         end
-      ) vois 
+      ) (voisins x) 
   done;
   Hashtbl.fold (fun k _ acc -> k + acc) dist 0  
  
