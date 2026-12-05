@@ -1,14 +1,8 @@
 from collections import deque
 
-def seuil(n,x):
-    if x <= 9999:
-        return x
-    return n
-
 def voisins(n):
     vpot = [9*n, int(str(n).replace('0','5')), int(str(n).replace('1','9')), 6*n, 10*n+9, n//2, 10*n+6, int(oct(n)[2:]), n//10 ]
-    return [ seuil(n,x) for x in vpot  ]
-
+    return [x for x in vpot if x <= 9999]
 
 def BFS(n0, dmax):
     file = deque([n0])
